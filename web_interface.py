@@ -540,6 +540,7 @@ if page == "Model Testing":
         st.session_state.analyzed = not st.session_state.empty_input
         if st.session_state.empty_input:
             return
+        st.session_state.analyzed_text = st.session_state.news_text
         # Get predictions
         st.session_state.results = predict_news(st.session_state.news_text, models_dict)
         # Get article source verification
@@ -603,7 +604,11 @@ if page == "Model Testing":
         st.warning("Please enter some news text to analyze.")
 
     # Display results section if analysis has been run
-    if st.session_state.analyzed:
+    # Hide the old verdict once the text changes, so it never sits next to other text
+    if (
+        st.session_state.analyzed
+        and st.session_state.analyzed_text == st.session_state.news_text
+    ):
         results = st.session_state.results
         source_info = st.session_state.source_info
 
